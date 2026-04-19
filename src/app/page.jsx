@@ -3,11 +3,12 @@
 
 import { useState, useRef, useEffect } from "react"
 import { Swiper, SwiperSlide } from "swiper/react"
-import { EffectFade, Mousewheel, Scrollbar, Parallax } from "swiper/modules"
+import { Mousewheel, Scrollbar, Parallax, Pagination } from "swiper/modules" 
 import { motion } from "framer-motion"
 import "swiper/css"
 import "swiper/css/effect-fade"
 import "swiper/css/scrollbar"
+import "swiper/css/pagination"
 
 import Petals from "@/components/Petals"
 
@@ -122,17 +123,21 @@ export default function Invitation() {
       {/* Swiper */}
       <Petals />
       <Swiper
-        direction="vertical"
-        effect="fade"
-        fadeEffect={{ crossFade: true }}
-        modules={[EffectFade, Mousewheel, Scrollbar, Parallax]}
-        mousewheel={true}
-        centeredSlides={true}
-        slidesPerView={1}
-        speed={800}
-        scrollbar={{ draggable: true }}
-        className="h-screen"
-      >
+  direction="vertical"
+  // Remove: effect="fade"
+  // Remove: fadeEffect={{ crossFade: true }}
+  modules={[Mousewheel, Scrollbar, Parallax, Pagination]}
+  mousewheel={{
+    forceToAxis: true,
+    sensitivity: 1,
+  }}
+  pagination={{ clickable: true }} // Optional: adds dots on the side
+  slidesPerView={1}
+  spaceBetween={0} // Ensures no gaps between pages
+  speed={1000}     // Adjust for scroll smoothness
+  className="h-screen w-full"
+>
+
         <SwiperSlide>
           <div className="flex flex-col items-center justify-center h-screen text-center bg-transparent">
             <img src="/hero.png" className="mt-4 w-100" alt="Hero" />
